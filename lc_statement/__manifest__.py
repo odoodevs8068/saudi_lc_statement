@@ -35,5 +35,6 @@
     'auto_install': False,
     'images': ['static/description/assets/screenshots/banner.png'],
     'icon': "/lc_statement/static/description/icon.png",
+    'license': 'AGPL-3',
 }
 
