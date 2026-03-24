@@ -1,0 +1,9 @@
+<templates>
+    <t t-name="lc_statement.LCListView" t-inherit="web.ListRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_list_renderer')]" position="before">
+            <div>
+                <LCDashBoard />
+            </div>
+        </xpath>
+    </t>
+</templates>

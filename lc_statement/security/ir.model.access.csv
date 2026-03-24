@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lc_statement_main,access.lc_statement,model_lc_statement,lc_statement.group_lc_statement_administrator,1,1,1,0
+access_lc_statement_user,access.lc_statement,model_lc_statement,lc_statement.group_lc_statement_user_view,1,1,1,0
+access_lc_statement_view_only,access.lc_statement,model_lc_statement,lc_statement.group_lc_statement_view_only,1,0,0,0
+
+access_lc_terms_admin,access.lc_terms,model_lc_terms,lc_statement.group_lc_statement_administrator,1,1,1,1
+access_lc_terms_user,access.lc_terms,model_lc_terms,lc_statement.group_lc_statement_user_view,1,1,1,0
+access_lc_terms_readonly,access.lc_terms,model_lc_terms,lc_statement.group_lc_statement_view_only,1,0,0,0
+
+access_lc_account_admin,access.lc_account,model_lc_account,lc_statement.group_lc_statement_administrator,1,1,1,1
+access_lc_account,access.lc_account,model_lc_account,lc_statement.group_lc_statement_user_view,1,1,1,0
+access_lc_account_readonly,access.lc_account,model_lc_account,lc_statement.group_lc_statement_view_only,1,0,0,0
+
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <data>
+        <record id="lc_terms_30_days" model="lc_terms">
+            <field name="name">30 Days</field>
+        </record>
+        <record id="lc_terms_40_days" model="lc_terms">
+            <field name="name">40 Days</field>
+        </record>
+        <record id="lc_terms_45_days" model="lc_terms">
+            <field name="name">45 Days</field>
+        </record>
+        <record id="lc_terms_60_days" model="lc_terms">
+            <field name="name">60 Days</field>
+        </record>
+        <record id="lc_terms_65_days" model="lc_terms">
+            <field name="name">65 Days</field>
+        </record>
+        <record id="lc_terms_90_days" model="lc_terms">
+            <field name="name">90 Days</field>
+        </record>
+        <record id="lc_terms_lc_at_sight" model="lc_terms">
+            <field name="name">LC AT SIGHT</field>
+        </record>
+    </data>
+
+
+</odoo>

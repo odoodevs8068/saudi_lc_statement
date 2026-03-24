@@ -1,0 +1,98 @@
+.o_lc_summary_card {
+    top: 16px;
+    right: 16px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    font-size: 13px;
+    margin-left: auto;
+}
+
+.o_lc_summary_header {
+    padding: 10px 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    background: #f8fafc;
+}
+
+.o_lc_summary_body {
+    padding: 12px 14px;
+}
+
+.o_lc_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+}
+
+.o_lc_row .label {
+    color: #6b7280;
+}
+
+.o_lc_row .value {
+    font-weight: 600;
+}
+
+.o_lc_rates {
+    border-top: 1px dashed #ddd;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+
+.lc_kpi_card {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 260px;
+}
+
+.lc_kpi_title {
+    font-size: 13px;
+    opacity: 0.85;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.lc_kpi_value {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.lc_kpi_sub {
+    font-size: 13px;
+}
+
+.lc_kpi_sub .paid {
+    color: #22c55e;
+    font-weight: 600;
+}
+
+.lc_kpi_footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255,255,255,0.3);
+    font-size: 12px;
+}
+
+
+.group_string_co_1 {
+    color: #714b67 !important;
+}
+
+.group_string_co_2 {
+    color: #29707c !important;
+}
+
+.group_string_co_3 {
+    color: #64696d !important;
+}
+
+.group_string_co_4 {
+    color: #257d39 !important;
+}

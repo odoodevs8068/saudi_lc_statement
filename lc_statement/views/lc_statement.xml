@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_lc_statement_form_view" model="ir.ui.view">
+        <field name="name">lc_statement_form_view</field>
+        <field name="model">lc_statement</field>
+        <field name="arch" type="xml">
+            <form class="Custom-status">
+                <header>
+                    <button name="button_form_submitted" type="object" class="btn btn-info" string="Submitted"
+                            groups="lc_statement.group_lc_statement_administrator,lc_statement.group_lc_statement_user_view"
+                            confirm="Are You Sure You Want To Submit the Form?"
+                            invisible="state != 'draft'"/>
+                    <button name="button_insurance_approved" type="object" class="btn btn-info" string="Approve Insurance"
+                            groups="lc_statement.group_lc_statement_administrator,lc_statement.group_lc_statement_user_view"
+                            confirm = "Are you sure you want to approve the insurance? Please note that once approved, there will be no option to change the insurance status again unless you reset it to the Form Submitted state. Note That Reset To Form Option will Get Only Once LC Closed! Or Instead of You can Use Reset To Draft "
+                            invisible="insurance_state != 'under_process'"/>
+                    <button name="button_cancel" type="object" class="btn btn-danger" string="Cancel"
+                            groups="lc_statement.group_lc_statement_administrator,lc_statement.group_lc_statement_user_view"
+                            invisible="state != 'draft'"/>
+                    <button name="reset_to_draft" type="object" class="btn btn-warning" string="Reset to Draft"
+                            groups="lc_statement.group_lc_statement_administrator" confirm="You are trying to reset the LC to the Draft state. Please note that resetting to Draft will remove the insurance details. Are you sure you want to continue?"
+                            invisible="state not in ['open', 'cancel']"/>
+                    <button name="reset_to_open" type="object" class="btn btn-primary"
+                            string="Reset to Form" confirm="You are trying to reset the LC to the Form Submitted state. Please note that resetting to the Form Submitted state will change the insurance status to Under Process if the insurance is already approved. Are you sure you want to continue?"
+                            groups="lc_statement.group_lc_statement_administrator"
+                            invisible="state != 'closed'" />
+                    <button name="button_closed" type="object" class="btn btn-success" string="Close LC"
+                            groups="lc_statement.group_lc_statement_administrator,lc_statement.group_lc_statement_user_view"
+                             invisible="state != 'open'"/>
+                    <field name="insurance_state" nolabel="1"  style="margin-left: auto;margin-inline-end: 25px;" invisible="1"/>
+                    <field name="state" nolabel="1" invisible="1"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button type="object" name="action_purchase_order_list" class="oe_stat_button"
+                                icon="fa-pencil-square-o" invisible="purchase_count == 0">
+                            <field name="purchase_count" widget="statinfo" string="Purchase Order's"/>
+                        </button>
+                        <button type="object" name="button_open_vendor_bills" class="oe_stat_button"
+                                icon="fa-pencil-square-o" invisible="bill_count == 0">
+                            <field name="bill_count" widget="statinfo" string="Vendor Bills"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="LC Closed" bg_color="text-bg-success" invisible="state != 'closed'"/>
+                    <widget name="web_ribbon" title="Submitted" bg_color="text-bg-info" invisible="state != 'open'"/>
+                    <group col="3" >
+                        <group string="LC Info" class="group_string_co_1">
+                            <field name="supplier_id"  options="{'no_create': True, 'no_edit': True,'no_open': True, 'no_quick_create': True}"
+                                   readonly="state != 'draft' or state == 'cancel'"/>
+                            <field name="name" readonly="state != 'draft' or state == 'cancel'" />
+                            <field name="lc_account_ids" readonly="state != 'draft' or state == 'cancel'"
+                                   widget="many2many_tags" options="{'no_create': True, 'no_edit': True,'no_open': True, 'no_quick_create': True}"/>
+                            <field name="lc_term_id" readonly="state != 'draft' or state == 'cancel'"
+                                   options="{'no_create': True, 'no_edit': True,'no_open': True, 'no_quick_create': True}"/>
+
+                        </group>
+                        <group string="LC Dates" readonly="state != 'draft' or state == 'cancel'" class="group_string_co_3">
+                            <field name="lc_issued_date" readonly="state != 'draft' or state == 'cancel'"/>
+                            <field name="lc_expiry_date" readonly="state != 'draft' or state == 'cancel'"/>
+                            <field name="lc_submitted_date" readonly="state != 'draft' or state == 'cancel'" required="state == 'open'" />
+<!--                            <field name="lc_tags" options="{'no_create': True, 'no_edit': True,'no_open': True, 'no_quick_create': True}"-->
+<!--                                   widget="custom_many2many_badge" readonly="state != 'draft' or state == 'cancel'"/>-->
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="insurance_required" widget="radio" readonly="state == 'closed' or insurance_state == 'approved' "/>
+                        </group>
+                        <group  string="LC Other Info" class="group_string_co_4">
+                            <field name="lc_responsible_id" options="{'no_create': True, 'no_edit': True,'no_open': True, 'no_quick_create': True}"
+                                   readonly="state != 'draft' or state == 'cancel'" widget="many2one_avatar_user"/>
+                            <field name="create_uid" widget="many2one_avatar_user"/>
+                            <field name="insurance_no" readonly="state == 'closed'" invisible="state in ['draft', 'cancel'] or insurance_required in ['no', False]"
+                                   required="insurance_certificate_file"/>
+                            <field name="insurance_certificate_file" invisible="not insurance_no or state in ['draft', 'cancel']"
+                                   required="insurance_no" widget="binary_no_download"
+                                   readonly="state == 'closed'"/>
+                            <div class="alert alert-info mt-2"  invisible="insurance_state != 'under_process'">
+                                <strong>Insurance UnderProcess</strong>
+                            </div>
+                            <div class="alert alert-success mt-2"  invisible="insurance_state != 'approved'">
+                                <strong>Insurance Approved</strong>
+                            </div>
+                            <field name="insurance_state"  invisible="1" readonly="state == 'closed'" />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="LC Purchase Order" class="group_string_co_2">
+                            <field name="purchase_ids" widget="many2many_tags" options='{"no_open": True, "no_create": True}' nolabel="1"
+                                   domain="[
+                                            ('partner_id', '=', supplier_id),
+                                            ('state', 'in', ('purchase', 'done')),
+                                            ('lc_statement_id', '=', False)
+                                   ]" readonly="state in ['closed', 'cancel'] "/>
+
+                        </group>
+                    </group>
+                    <field name="lc_amount_json" widget="lc_total_card_json" nolabel="1" invisible="state == 'cancel' or not purchase_ids"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lc_statement_tree_view" model="ir.ui.view">
+        <field name="name">LC Statement</field>
+        <field name="model">lc_statement</field>
+        <field name="arch" type="xml">
+            <list js_class="lc_dashboard_list">
+                <field name="supplier_id"/>
+                <field name="name"/>
+                 <field name="lc_term_id" />
+                <field name="purchase_ids" widget="many2many_tags"/>
+                <field name="lc_submitted_date"/>
+                <field name="lc_issued_date"/>
+                <field name="lc_expiry_date" widget="remaining_days"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'closed'"
+                       decoration-warning="state == 'open'"
+                       decoration-info="state == 'draft' "
+                       decoration-danger="state == 'cancel' "
+                />
+<!--                <field name="lc_amount_json" widget="lc_total_badge_json" string="LC Summary"/>-->
+                <field name="company_currency_id" column_invisible="1"/>
+                <field name="total_amount_cc"  string="Total Company Amount" widget='monetary' />
+                <field name="paid_amount"  string="Total Paid Amount" widget='monetary' />
+            </list>
+        </field>
+    </record>
+
+    <record id="lc_statement_view_search" model="ir.ui.view">
+        <field name="name">lc_statement.select</field>
+        <field name="model">lc_statement</field>
+        <field name="arch" type="xml">
+            <search string="Search LC Statement">
+                <field name="supplier_id"/>
+                <field name="name"/>
+                <field name="purchase_ids" string="Purchase Orders"/>
+                <field name="insurance_no"/>
+                <field name="state" string="LC Status"/>
+                <field name="insurance_state" string="Insurance Status"/>
+                <filter name="my_lc" string="My LC" domain="[('lc_responsible_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft_lc" string="Draft LC" domain="[('state', '=', 'draft')]"/>
+                <filter name="open_lc" string="Submitted LC" domain="[('state', '=', 'open')]"/>
+                <filter name="closed_lc" string="Closed LC" domain="[('state', '=', 'closed')]"/>
+                <filter name="cancel_lc" string="Cancelled LC" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter name="insurance_up" string="Insurance Under processes" domain="[('insurance_state', '=', 'under_process')]"/>
+                <filter name="insurance_ap" string="Insurance Approved" domain="[('insurance_state', '=', 'approved')]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Supplier" name="lc_supplier" domain="[]" context="{'group_by': 'supplier_id'}"/>
+                    <filter string="Status" name="lc_state" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter string="Insurance Status" name="insurance_state" domain="[]" context="{'group_by': 'insurance_state'}"/>
+                    <filter string="LC Terms" name="lc_terms" domain="[]" context="{'group_by': 'lc_term_id'}"/>
+                    <filter string="Responsible" name="responsible" domain="[]" context="{'group_by': 'lc_responsible_id'}"/>
+                    <filter string="LC Submitted Date" name="lc_submitted_date" domain="[]" context="{'group_by': 'lc_submitted_date'}"/>
+                    <filter string="LC Expiry Date" name="lc_expiry_date" domain="[]" context="{'group_by': 'lc_expiry_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lc_statement" model="ir.actions.act_window" >
+        <field name="name">LC Statement</field>
+        <field name="res_model">lc_statement</field>
+        <field name="view_mode">list,form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_id" ref="lc_statement.view_lc_statement_tree_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create LC Statement Info
+            </p>
+        </field>
+    </record>
+
+    <record id="view_lc_account_tree_view" model="ir.ui.view">
+        <field name="name">LC Account</field>
+        <field name="model">lc_account</field>
+        <field name="arch" type="xml">
+            <list editable="top" multi_edit="1">
+                <field name="name"/>
+                <field name="acc_no"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lc_account" model="ir.actions.act_window" >
+        <field name="name">LC Account</field>
+        <field name="res_model">lc_account</field>
+        <field name="view_mode">list</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_id" ref="lc_statement.view_lc_account_tree_view"/>
+    </record>
+
+    <record id="action_lc_term_" model="ir.actions.act_window" >
+        <field name="name">LC Terms</field>
+        <field name="res_model">lc_terms</field>
+        <field name="view_mode">list</field>
+        <field name="type">ir.actions.act_window</field>
+    </record>
+
+
+    <menuitem id="lc_main_menu"
+              name="LC Statement"
+              parent="purchase.menu_purchase_root"
+              sequence="2"
+    />
+
+    <menuitem id="lc_statement_purchase_sub_menu"
+              name="LC Statement"
+              parent="lc_main_menu"
+              action="lc_statement.action_lc_statement"
+              sequence="100"/>
+
+    <menuitem id="lc_account_sub_menu"
+              name="LC Account"
+               parent="lc_main_menu"
+              action="lc_statement.action_lc_account"
+              sequence="110"/>
+
+    <menuitem id="lc_term__main_menu"
+              name="LC Terms"
+              parent="lc_main_menu"
+              action="action_lc_term_"
+              sequence="130"/>
+
+</odoo>

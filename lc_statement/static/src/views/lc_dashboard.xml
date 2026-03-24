@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="lc_statement.LCDashBoard">
+        <a id="btn-collapse" class="btn btn-sm " t-on-click="toggleDashboard">
+            <t t-if="state.collapsed">
+                <i class="fa fa-angle-double-down" style="font-size: x-large;"/>
+                Open Dashboard
+            </t>
+            <t t-else="">
+                <i class="fa fa-angle-double-up" style="font-size: x-large;"/>
+                Close Dashboard
+            </t>
+        </a>
+        <div t-if="!state.collapsed" class="o_purchase_dashboard container-fluid py-4 border-bottom bg-view">
+            <div class="row justify-content-between gap-3 gap-lg-0">
+                <div class="col-12 col-lg-5 col-xl-5 col-xxl-4 flex-grow-1 flex-lg-grow-0 flex-shrink-0">
+                    <div class="grid gap-4">
+                        <div class="g-col-3 g-col-sm-2 d-flex align-items-center py-2 justify-content-end text-end justify-content-lg-start text-lg-start text-break">
+                            All LC's
+                        </div>
+                        <div class="g-col-9 g-col-sm-10 grid gap-1">
+                            <div class="g-col-4 p-0" t-on-click="setSearchContext" title="All Draft RFQs" filter_name="draft_lc">
+                                <a href="#" class="btn btn-primary w-100 h-100 border-0 rounded-0 text-capitalize text-break fw-normal">
+                                    <div class="fs-2" t-out="LcData['draft']"/>Draft
+                                </a>
+                            </div>
+                            <div class="g-col-4 p-0" t-on-click="setSearchContext" title="All Waiting RFQs" filter_name="open_lc">
+                                <a href="#" class="btn btn-primary w-100 h-100 border-0 rounded-0 text-capitalize text-break fw-normal">
+                                    <div class="fs-2" t-out="LcData['open']"/>Form Submitted
+                                </a>
+                            </div>
+                            <div class="g-col-4 p-0" t-on-click="setSearchContext" title="All Late RFQs" filter_name="closed_lc">
+                                <a href="#" class="btn btn-primary w-100 h-100 border-0 rounded-0 text-capitalize text-break fw-normal">
+                                    <div class="fs-2" t-out="LcData['closed']"/>Closed
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div class="g-col-3 g-col-sm-2 d-flex align-items-center py-2 justify-content-end text-end justify-content-lg-start text-lg-start text-break">
+                            My LC's
+                        </div>
+                        <div class="g-col-9 g-col-sm-10 grid gap-2">
+                            <div class="g-col-4 p-0" t-on-click="setSearchContext" title="My Draft RFQs" filter_name="draft_lc,my_lc">
+                                <a href="#" class="btn btn-light d-flex align-items-center w-100 h-100 p-0 border-0 bg-100 fw-normal">
+                                    <div class="w-100 p-2" t-out="LcData['my_draft']"/>
+                                </a>
+                            </div>
+                            <div class="g-col-4 p-0" t-on-click="setSearchContext" title="My Waiting RFQs" filter_name="open_lc,my_lc">
+                                <a href="#" class="btn btn-light d-flex align-items-center w-100 h-100 p-0 border-0 bg-100 fw-normal">
+                                    <div class="w-100 p-2" t-out="LcData['my_open']"/>
+                                </a>
+                            </div>
+                            <div class="g-col-4 p-0" t-on-click="setSearchContext" title="My Late RFQs" filter_name="closed_lc,my_lc">
+                                <a href="#" class="btn btn-light d-flex align-items-center w-100 h-100 p-0 border-0 bg-100 fw-normal">
+                                    <div class="w-100 p-2" t-out="LcData['my_closed']"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-2 col-xl-4 col-xxl-3 flex-grow-1 flex-lg-grow-0 flex-shrink-0">
+                    <div class="grid gap-4">
+                        <div class="g-col-9 g-col-sm-10 grid gap-1">
+                            <div class="g-col-6 p-0" t-on-click="setSearchContext"  title="All Draft RFQs" filter_name="insurance_up">
+                                <a href="#" class="btn btn-primary w-100 h-100 border-0 rounded-0 text-capitalize text-break fw-normal">
+                                    <div class="fs-2" t-out="LcData['insurance_up']"/><span style="font-size: 10px;">Insurance UnderProces</span>
+                                </a>
+                            </div>
+                            <div class="g-col-6 p-0" t-on-click="setSearchContext"  title="All Waiting RFQs" filter_name="insurance_ap">
+                                <a href="#" class="btn btn-primary w-100 h-100 border-0 rounded-0 text-capitalize text-break fw-normal">
+                                    <div class="fs-2" t-out="LcData['insurance_ap']"/> <span style="font-size: 10px;">Insurance Approved</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div class="g-col-9 g-col-sm-10 grid gap-2">
+                            <div class="g-col-6 p-0" t-on-click="setSearchContext"  title="My Draft RFQs" filter_name="insurance_up,my_lc">
+                                <a href="#"
+                                   class="btn btn-light d-flex align-items-center w-100 h-100 p-0 border-0 bg-100 fw-normal">
+                                   <div class="w-100 p-2" t-out="LcData['my_insurance_up']"/>
+                                </a>
+                            </div>
+                            <div class="g-col-6 p-0"  t-on-click="setSearchContext"  title="My Waiting RFQs" filter_name="insurance_ap,my_lc">
+                                <a href="#"
+                                   class="btn btn-light d-flex align-items-center w-100 h-100 p-0 border-0 bg-100 fw-normal">
+                                    <div class="w-100 p-2" t-out="LcData['my_insurance_ap']"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-7 col-xl-6 col-xxl-5 flex-shrink-0">
+                    <div class="d-flex flex-column justify-content-between gap-2 h-100">
+                        <div class="grid gap-2 h-100">
+                            <div class="g-col-6 g-col-md-6 grid gap-1 gap-md-4">
+                                <div class="g-col-12 g-col-sm-4 g-col-lg-6 d-flex align-items-center justify-content-center text-center justify-content-md-end text-md-end mt-4 mt-sm-0 text-break">
+                                    Total LC Amount
+                                </div>
+                                <div class="g-col-12 g-col-sm-8 g-col-lg-5 d-flex align-items-center justify-content-center py-2 bg-100">
+                                    <span><t t-out="LcData['total_lc_amt']"/></span>
+                                </div>
+                            </div>
+                            <div class="g-col-6 g-col-md-6 grid gap-1 gap-md-4">
+                                <div class="g-col-12 g-col-sm-4 g-col-lg-6 d-flex align-items-center py-2 justify-content-center text-center justify-content-md-end text-md-end mt-4 mt-sm-0 text-break">
+                                    Total Outstanding Amount
+                                </div>
+                                <div class="g-col-12 g-col-sm-8 g-col-lg-6 d-flex align-items-center justify-content-center py-2 bg-100">
+                                    <span><t t-out="LcData['outstanding_amt']"/></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid gap-2 h-100">
+                            <div class="g-col-6 g-col-md-6 grid gap-1 gap-md-4">
+                                <div class="g-col-12 g-col-sm-4 g-col-lg-6 d-flex align-items-center justify-content-center text-center justify-content-md-end text-md-end mt-4 mt-sm-0 text-break">
+                                    Total Billed Amount
+                                </div>
+                                <div class="g-col-12 g-col-sm-8 g-col-lg-5 d-flex align-items-center justify-content-center py-2 bg-100">
+                                    <span><t t-out="LcData['total_billed_amt']"/> </span>
+                                </div>
+                            </div>
+                            <div class="g-col-6 g-col-md-6 grid gap-1 gap-md-4">
+                                <div class="g-col-12 g-col-md-4 g-col-sm-4 g-col-lg-6 d-flex align-items-center justify-content-center text-center justify-content-md-end text-md-end mt-4 mt-sm-0 text-break">
+                                    Total Paid Amount
+                                </div>
+                                <div class="g-col-12 g-col-sm-8 g-col-lg-6 d-flex align-items-center justify-content-center py-2 bg-100">
+                                    <span><t t-out="LcData['total_paid_amt']"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

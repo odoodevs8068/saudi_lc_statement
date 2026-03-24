@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="lc_statement_total_template" xml:space="preserve">
+    <t t-name="lc_statement.LCTotalAmountCardWidget" owl="1">
+        <t t-if="items">
+            <div class="lc_kpi_card">
+
+                <div class="lc_kpi_title">
+                    <i class="fa fa-credit-card"/>
+                    LC Summary
+                </div>
+
+                <div class="lc_kpi_value">
+                    <t t-esc="items.total_amount"/>
+                </div>
+
+<!--                <div t-if="items.total_foreign_currency" class="lc_kpi_sub">-->
+<!--                    Foreign Currency:-->
+<!--                    <span class="paid">-->
+<!--                        <t t-esc="items.total_foreign_currency"/>-->
+<!--                    </span>-->
+<!--                </div>-->
+
+                <div class="lc_kpi_sub">
+                    Paid:
+                    <span class="paid">
+                        <t t-esc="items.paid_amount"/>
+                    </span>
+                </div>
+
+                <t t-if="items.foreign_currency_rates">
+                     <div class="lc_kpi_footer">
+                            <h3 style="font-style: italic; color: #d0d0d0;"><strong>Foreign Currency Rate / Amount </strong></h3>
+                            <t t-foreach="items.foreign_currency_rates" t-as="cur"  t-key="cur_index">
+                                <div class="lc_kpi_footer" style="font-style: italic; color: #d0d0d0; font-weight: bolder;">
+                                    <t t-esc="cur['name']"/>  <t t-esc="cur['rate']"/>  : <t t-esc="cur['symbol']"/> <t t-esc="cur['foreign_amount']"/>
+                                </div>
+                            </t>
+                     </div>
+                </t>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="lc_statement.LCTotalAmountBadgeWidget" owl="1">
+        <t t-if="items">
+                <div class="o_lot_badge_container " >
+                    <div class="o_lot_badge text-bg-info" style="border: 0px !important">
+                        <span t-if="items.total_amount" >
+                            LC Amount : <t t-esc="items.total_amount"/>
+                        </span>
+                    </div>
+                </div>
+                <div class="o_lot_badge_container">
+                    <div class="o_lot_badge text-bg-success" style="border: 0px !important">
+                        <span>
+                           Paid : <t t-esc="items.paid_amount"/>
+                        </span>
+                    </div>
+                </div>
+        </t>
+        <t t-else="">
+            <span class="text-muted">0.00</span>
+        </t>
+    </t>
+</templates>
+
+
+
+
+<!--    <t t-name="lc_statement.LCTotalAmountWidget" owl="1">-->
+<!--        <t t-if="items">-->
+<!--            <div class="o_lc_summary_card">-->
+
+<!--                <div class="o_lc_summary_header">-->
+<!--                    <i class="fa fa-bar-chart me-1"/>-->
+<!--                    LC Total Summary-->
+<!--                </div>-->
+
+<!--                <div class="o_lc_summary_body">-->
+
+<!--                    <div class="o_lc_row">-->
+<!--                        <span class="label">Total LC Amount</span>-->
+<!--                        <span class="label"></span>-->
+<!--                        <span class="value text-primary">-->
+
+<!--                            <t t-esc="items.total_amount"/>-->
+<!--                        </span>-->
+<!--                    </div>-->
+
+<!--                    <div class="o_lc_row" t-if="items.currency_rates">-->
+<!--                        <span class="label">Total Foreign Currency</span>-->
+<!--                        <span class="label"></span>-->
+<!--                        <span class="value">-->
+<!--                            <t t-esc="items.total_foreign_currency"/>-->
+<!--                        </span>-->
+<!--                    </div>-->
+
+<!--                    <div class="o_lc_row">-->
+<!--                        <span class="label">Paid Amount</span>-->
+<!--                        <span class="label"></span>-->
+<!--                        <span class="value text-success">-->
+<!--                            <t t-esc="items.paid_amount"/>-->
+<!--                        </span>-->
+<!--                    </div>-->
+
+<!--                    <t t-if="items.currency_rates">-->
+<!--                        <div class="o_lc_row o_lc_rates">-->
+<!--                            <span class="label">Currency Rates</span>-->
+<!--                            <span class="label"></span>-->
+<!--                            <span class="value small">-->
+<!--                                <t t-esc="items.currency_rates"/>-->
+<!--                            </span>-->
+<!--                        </div>-->
+<!--                    </t>-->
+
+<!--                </div>-->
+<!--            </div>-->
+<!--        </t>-->
+<!--    </t>-->

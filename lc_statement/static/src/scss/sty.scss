@@ -1,0 +1,75 @@
+.lc-arrow-badge {
+    position: relative;
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    border-radius: 0.375rem;
+
+    &::after,
+    &::before {
+        position: absolute;
+        top: 0;
+        content: '';
+        display: inline-block;
+    }
+}
+
+.lc-arrow-right {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+
+    &::after {
+        border-top: 0.75rem solid transparent;
+        border-left: 1rem solid;
+        border-bottom: 0.75rem solid transparent;
+        right: -1rem;
+    }
+}
+
+
+.lc-arrow-p-2 {
+    padding: 0.6rem 1rem;
+
+    &::after {
+        border-top: 1rem solid transparent;
+        border-bottom: 1rem solid transparent;
+    }
+}
+
+.lc-arrow-p-3 {
+    padding: 0.8rem 1.25rem;
+
+    &::after {
+        border-top: 1.5rem solid transparent;
+        border-bottom: 1.5rem solid transparent;
+        right: -1.5rem;
+        border-left-width: 1.5rem;
+    }
+}
+
+
+.lc-theme-blue {
+    &.lc-arrow-primary {
+        background-color: #005eaa;
+        &::after {
+            border-left-color: #005eaa;
+        }
+    }
+
+    &.lc-arrow-secondary {
+        background-color: #88c3ea;
+        &::after {
+            border-left-color: #88c3ea;
+        }
+    }
+
+    &.lc-arrow-tertiary {
+        background-color: #c0e9ff;
+        color: #004b80;
+        &::after {
+            border-left-color: #c0e9ff;
+        }
+    }
+}

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+</head>
+
+<body style="margin:0; padding:0; background:#f5f7fa; font-family:Arial, Helvetica, sans-serif; color:#2c3e50;">
+
+<div style="width:90%; max-width:1000px; margin:40px auto; background:#ffffff; padding:40px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+
+<!-- TITLE -->
+<h1 style="color:#2d5be3; border-bottom:3px solid #2d5be3; padding-bottom:10px;">
+<i class="fa fa-university" style="font-size:38px;color:#2d5be3"></i>
+Saudi LC Statement Management
+</h1>
+
+<p>
+This module provides a complete solution to manage <strong>Letter of Credit (LC) Statements</strong> in Odoo.
+It enables organizations to efficiently control LC lifecycle operations including issuance, submission, purchase linkage, insurance processing, billing, payments, and financial tracking.
+</p>
+
+<p>
+The system integrates directly with <strong>Purchase Orders</strong>, <strong>Vendor Bills</strong>, and <strong>Accounting</strong> modules, ensuring accurate financial monitoring and operational control for import/export and procurement activities.
+</p>
+
+<p>
+With this module, users can easily manage LC transactions, monitor outstanding liabilities, track insurance approvals, and view real-time financial summaries through an interactive dashboard.
+</p>
+
+<!-- FEATURES -->
+<h2 style="margin-top:35px; color:#34495e;">Module Supports Both Enterprise / Community Edition</h2>
+
+<h2 style="margin-top:35px; color:#34495e;">Module Features</h2>
+
+<ul>
+<li>Complete Letter of Credit lifecycle management</li>
+<li>Link multiple Purchase Orders to a single LC</li>
+<li>Automatic financial calculations (Total, Paid, Outstanding)</li>
+<li>Insurance workflow management and approval process</li>
+<li>Real-time dashboard with LC financial summary</li>
+<li>Multi-currency support with exchange rate tracking</li>
+<li>Vendor bill integration and payment monitoring</li>
+<li>Secure workflow validation and compliance controls</li>
+<li>User responsibility tracking</li>
+<li>Fully compatible with modern Odoo versions</li>
+</ul>
+
+<!-- WORKFLOW -->
+<h2 style="margin-top:35px; color:#34495e;">LC Workflow States</h2>
+
+<ul>
+<li>Draft</li>
+<li>Form Submitted</li>
+<li>Closed</li>
+<li>Cancelled</li>
+</ul>
+
+<p>
+The system enforces business rules to ensure proper validation before moving between workflow stages.
+</p>
+
+<!-- STEP BY STEP WORKFLOW -->
+<h2 style="margin-top:35px; color:#34495e;">System Workflow (Step-by-Step)</h2>
+
+<ol>
+<li><b>Create LC Statement</b><br/>
+User creates a new LC in <b>Draft</b> state and enters Supplier, LC Number, Accounts, Issue Date, and Expiry Date.</li>
+
+<li><b>Select Purchase Orders</b><br/>
+User links one or more confirmed Purchase Orders related to the selected supplier.</li>
+
+<li><b>Submit LC Form</b><br/>
+User clicks <b>Submitted</b> button. System validates required fields and changes state from <b>Draft</b> to <b>Form Submitted</b>.</li>
+
+<li><b>Insurance Processing (If Required)</b><br/>
+User enters Insurance Number and uploads Insurance Certificate. System automatically sets Insurance Status to <b>Under Process</b>.</li>
+
+<li><b>Approve Insurance</b><br/>
+Authorized user clicks <b>Approve Insurance</b> button. System changes Insurance Status to <b>Approved</b>.</li>
+
+<li><b>Track Vendor Bills and Payments</b><br/>
+System automatically calculates Total LC Amount, Billed Amount, Paid Amount, and Outstanding Amount based on Vendor Bills.</li>
+
+<li><b>Close LC</b><br/>
+User clicks <b>Close LC</b>. System validates that insurance is approved (if required) before moving LC to <b>Closed</b> state.</li>
+
+<li><b>Reset Operations (Administrator Only)</b>
+<ul>
+<li>Reset to Form Submitted — changes state from Closed to Form Submitted.</li>
+<li>Reset to Draft — clears insurance details and returns LC to Draft state.</li>
+</ul>
+</li>
+
+<li><b>Cancel LC</b><br/>
+User can cancel LC only in Draft state. System clears linked Purchase Orders and sets state to <b>Cancelled</b>.</li>
+</ol>
+
+<!-- HOW IT WORKS -->
+<h2 style="margin-top:35px; color:#34495e;">How It Works</h2>
+
+<ol>
+<li>User creates a new LC Statement.</li>
+<li>Select Supplier and define LC details.</li>
+<li>Link Purchase Orders to the LC.</li>
+<li>System calculates total LC amount automatically.</li>
+<li>Upload insurance documents if required.</li>
+<li>Track vendor bills and payments.</li>
+<li>Monitor outstanding balances in the dashboard.</li>
+<li>Close the LC after validation and approval.</li>
+</ol>
+
+<!-- USAGE -->
+<h2 style="margin-top:35px; color:#34495e;">Usage Instructions</h2>
+
+<ol>
+<li>Install the module.</li>
+<li>Go to <b>Purchases</b>.</li>
+<li>Open <b>LC Statements</b>.</li>
+<li>Create a new LC record.</li>
+<li>Select supplier and purchase orders.</li>
+<li>Upload insurance details if required.</li>
+<li>Submit the LC form.</li>
+<li>Monitor financial status from dashboard.</li>
+</ol>
+
+<!-- BENEFITS -->
+<h2 style="margin-top:35px; color:#34495e;">Key Benefits</h2>
+
+<ul>
+<li><i class="fa fa-check" style="font-size:22px;color:green"></i> Centralized LC management</li>
+<li><i class="fa fa-check" style="font-size:22px;color:green"></i> Accurate financial tracking</li>
+<li><i class="fa fa-check" style="font-size:22px;color:green"></i> Real-time outstanding balance visibility</li>
+<li><i class="fa fa-check" style="font-size:22px;color:green"></i> Improved compliance and document control</li>
+<li><i class="fa fa-check" style="font-size:22px;color:green"></i> Automated workflow validation</li>
+<li><i class="fa fa-check" style="font-size:22px;color:green"></i> Better procurement and finance coordination</li>
+</ul>
+
+<!-- DASHBOARD -->
+<h2 style="margin-top:35px; color:#34495e;">Dashboard Overview</h2>
+
+<p>The interactive dashboard provides real-time insights including:</p>
+
+<ul>
+<li>Total LC Amount</li>
+<li>Total Paid Amount</li>
+<li>Total Billed Amount</li>
+<li>Total Outstanding Amount</li>
+<li>Draft / Open / Closed LC counts</li>
+<li>Insurance status tracking</li>
+<li>My LC monitoring</li>
+</ul>
+
+<!-- ADVANCED FEATURES -->
+<h2 style="margin-top:35px; color:#34495e;">Advanced Features</h2>
+
+<ul>
+<li>Dynamic dashboard filtering</li>
+<li>SQL-based financial aggregation</li>
+<li>Automatic currency conversion</li>
+<li>Foreign currency rate tracking</li>
+<li>Insurance approval workflow automation</li>
+<li>Real-time financial summary widgets</li>
+<li>Purchase and billing integration</li>
+<li>Data validation and error prevention</li>
+</ul>
+
+<!-- SECURITY -->
+<h2 style="margin-top:35px; color:#34495e;">Security & Stability</h2>
+
+<ul>
+<li>No modification of Odoo core modules</li>
+<li>Uses standard Odoo inheritance</li>
+<li>Secure workflow validation rules</li>
+<li>Prevents invalid LC closure</li>
+<li>Mandatory document verification</li>
+<li>Safe for production environments</li>
+</ul>
+
+<!-- TARGET USERS -->
+<h2 style="margin-top:35px; color:#34495e;">Target Users</h2>
+
+<ul>
+<li>Procurement Teams</li>
+<li>Finance Departments</li>
+<li>Import / Export Companies</li>
+<li>Manufacturing Companies</li>
+<li>Trading Companies</li>
+<li>Supply Chain Managers</li>
+<li>Accounts Payable Teams</li>
+</ul>
+
+
+
+<!-- SCREENSHOTS -->
+<h2 style="margin-top:35px; color:#34495e;">Screenshots & Functional Flow</h2>
+
+<p>This section demonstrates the complete operational flow of the LC Statement module from configuration to closure. Each screenshot represents a real system step aligned with the business workflow.</p>
+
+<h3>1. Security Groups Configuration</h3>
+<p>LC user roles are configured to control permissions and responsibilities within the system.</p>
+<ul>
+<li><b>LC Administrator</b> — Full control including reset operations</li>
+<li><b>LC User</b> — Operational access for daily LC processing</li>
+<li><b>LC View Only</b> — Read-only access</li>
+</ul>
+<img src="./assets/screenshots/lc_01.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+
+<h3>2. LC Menu and Dashboard</h3>
+<p>The LC module is accessible from the Purchase menu. The dashboard displays all LC records with status indicators such as Draft, Submitted, Closed, and Cancelled.</p>
+<ul>
+<li>Users can open or manage LC records from this screen</li>
+<li>Status badges provide quick visibility of LC lifecycle stage</li>
+</ul>
+<img src="./assets/screenshots/lc_1.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+<img src="./assets/screenshots/lc_2.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+
+<h3>3. Draft Stage — Supplier and Purchase Order Validation</h3>
+<p>During the Draft stage, the system ensures data integrity by restricting selections:</p>
+<ul>
+<li>Only suppliers with confirmed Purchase Orders are displayed</li>
+<li>Only Purchase Orders related to the selected supplier are available</li>
+<li>Prevents incorrect supplier and PO combinations</li>
+</ul>
+<img src="./assets/screenshots/lc_3.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+
+<h3>4. LC Submission</h3>
+<p>Once the LC is submitted, the system locks critical information to maintain financial control.</p>
+<ul>
+<li>Core LC details become restricted</li>
+<li>Users can continue linking additional Purchase Orders if required</li>
+<li>System transitions LC from <b>Draft</b> to <b>Form Submitted</b></li>
+</ul>
+<img src="./assets/screenshots/lc_4.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+    <img src="./assets/screenshots/lc_5.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+
+<h3>5. Insurance Processing</h3>
+<p>If insurance is required, the system automatically manages the insurance workflow.</p>
+<ul>
+<li>User enters Insurance Number</li>
+<li>User uploads Insurance Certificate</li>
+<li>Insurance Status automatically changes to <b>Under Process</b></li>
+<li>Prevents manual status manipulation</li>
+</ul>
+<img src="./assets/screenshots/lc_6.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+<h3>6. Insurance Approval Confirmation</h3>
+<p>The system requires confirmation before approving insurance to ensure process accountability.</p>
+<ul>
+<li>Approval action is logged</li>
+<li>Status changes from <b>Under Process</b> to <b>Approved</b></li>
+<li>Prevents accidental approval</li>
+</ul>
+<img src="./assets/screenshots/lc_7.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+
+<h3>7. LC Closure</h3>
+<p>After insurance approval and financial completion, the LC can be closed.</p>
+<ul>
+<li>LC becomes fully locked</li>
+<li>No further edits are allowed</li>
+<li>Ensures financial and operational integrity</li>
+</ul>
+
+
+<h3>8. Reset Operations (Administrator Only)</h3>
+<p>Reset functionality is restricted to LC Administrators to maintain governance and audit control.</p>
+<ul>
+<li><b>Reset to Form</b> — Reopens a closed LC</li>
+<li><b>Reset to Draft</b> — Clears insurance details and restarts the workflow</li>
+<li>Reset actions are controlled by user permissions</li>
+</ul>
+<img src="./assets/screenshots/lc_8.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+<img src="./assets/screenshots/lc_9.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+<img src="./assets/screenshots/lc_10.png" style="width:100%; margin-bottom:20px; border-radius:8px;">
+
+
+<section style="text-align:center; margin:60px 0;">
+<h2 style="color:#222;">Our Odoo Services</h2>
+
+<div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:30px;">
+
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);width:180px;">
+<img src="assets/icons/cogs.png" width="48">
+<h4>Customization</h4>
+</div>
+
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);width:180px;">
+<img src="assets/icons/wrench.png" width="48">
+<h4>Implementation</h4>
+</div>
+
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);width:180px;">
+<img src="assets/icons/lifebuoy.png" width="48">
+<h4>Support</h4>
+</div>
+
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);width:180px;">
+<img src="assets/icons/puzzle.png" width="48">
+<h4>Integration</h4>
+</div>
+
+</div>
+</section>
+
+<section style="text-align:center; margin:60px 0;">
+
+<h2>Need Help?</h2>
+
+<div style="margin-top:20px;">
+
+<p>
+<a href="mailto:odoodevs8068@gmail.com" style="padding:12px 20px;background:#333;color:white;border-radius:6px;text-decoration:none;">
+Email Support
+</a>
+</p>
+
+<p>
+<a href="https://wa.me/966542273082" style="padding:12px 20px;background:#25D366;color:white;border-radius:6px;text-decoration:none;">
+WhatsApp (KSA)
+</a>
+</p>
+
+<p>
+<a href="https://wa.me/919360353170" style="padding:12px 20px;background:#25D366;color:white;border-radius:6px;text-decoration:none;">
+WhatsApp (India)
+</a>
+</p>
+
+</div>
+
+</section>
+
+</body>
+</html>

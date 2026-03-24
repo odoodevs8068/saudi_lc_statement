@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.module.category" id="module_category_lc_statement">
+        <field name="name">LC Statement</field>
+        <field name="sequence">502</field>
+    </record>
+
+    <record id="group_lc_statement_administrator" model="res.groups">
+        <field name="name">LC Administrator</field>
+        <field name="category_id" ref="lc_statement.module_category_lc_statement"/>
+    </record>
+
+    <record id="group_lc_statement_view_only" model="res.groups">
+        <field name="name">LC View Only</field>
+        <field name="category_id" ref="lc_statement.module_category_lc_statement"/>
+    </record>
+
+    <record id="group_lc_statement_user_view" model="res.groups">
+        <field name="name">LC User</field>
+        <field name="category_id" ref="lc_statement.module_category_lc_statement"/>
+    </record>
+
+</odoo>
